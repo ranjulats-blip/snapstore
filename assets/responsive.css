@@ -1,0 +1,114 @@
+@media (width < 64rem) {
+  body {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .text-sm,
+  .text-xs {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  :is(img, video, iframe, embed, object) {
+    max-inline-size: 100%;
+  }
+
+  video {
+    block-size: auto;
+  }
+
+  :is(button, a[href], input:not([type='radio'], [type='checkbox']), select, textarea, summary),
+  label:has(> input:is([type='radio'], [type='checkbox'])) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    max-inline-size: 100%;
+  }
+
+  a[href]:where(:not(.block, .flex, .grid, .inline-block, .inline-flex, .line-clamp-1, :has(> :is(div, img, p, h2, h3)))) {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  a[href].line-clamp-1 {
+    display: block;
+  }
+
+  :is(input:not([type='radio'], [type='checkbox']), select, textarea) {
+    font-size: 1rem;
+  }
+
+  :where(.flex, .inline-flex, .grid) > :where(div, section, article, aside, form, main, nav) {
+    min-inline-size: 0;
+  }
+
+  header.sticky {
+    display: flex;
+    flex-direction: column;
+    max-block-size: 100vh;
+    max-block-size: 100dvh;
+  }
+
+  header.sticky > :not(.lg\:hidden) {
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+  header.sticky > .lg\:hidden {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  header.sticky > .lg\:hidden a {
+    display: flex;
+    align-items: center;
+  }
+
+  header.sticky > div:first-child > span {
+    display: block;
+    line-height: 1.25;
+  }
+
+  header.sticky > div:first-child svg {
+    display: inline-block;
+    margin-inline-end: 0.25rem;
+    vertical-align: middle;
+  }
+
+  header :is([aria-label='Toggle menu'], [aria-label='Wishlist'], [aria-label='Account']) {
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+
+  header [aria-label='Open bag'] > span:last-child {
+    font-size: 0.75rem;
+  }
+}
+
+@media (width < 40rem) {
+  header.sticky > .max-w-7xl {
+    gap: 0.25rem;
+    padding: 0.5rem;
+  }
+
+  header.sticky > .max-w-7xl > .flex {
+    gap: 0.25rem;
+  }
+
+  header [aria-label='Open bag'] {
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  main .flex:has(> select) {
+    flex-wrap: wrap;
+  }
+}
+
+@media (width < 23.5rem) {
+  header.sticky a[href='/'] > div {
+    display: none;
+  }
+}
